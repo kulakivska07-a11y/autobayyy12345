@@ -1,17 +1,22 @@
+
 {
   "schemaVersion": 1,
   "id": "wardenbot",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "name": "WardenBot",
-  "description": "Standalone Fabric client helper for Warden chest routes, PvP timer tracking, and /home 1.",
+  "description": "Fabric client mod for chest looting and PvP timer home return.",
+  "authors": ["WardenBot"],
+  "license": "MIT",
   "environment": "client",
   "entrypoints": {
     "client": [
-      "com.example.ExampleMod"
+      "com.wardenbot.WardenBotMod"
     ]
   },
   "depends": {
-    "fabricloader": ">=0.16.0",
+    "fabricloader": ">=0.18.0",
+    "minecraft": "1.21.11",
+    "java": ">=21",
     "fabric-api": "*"
   }
 }
