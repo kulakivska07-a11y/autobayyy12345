@@ -1,4 +1,4 @@
-[28.12.2026 01:17] Lanuir: package com.example;
+ package com.example;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
@@ -124,7 +124,7 @@ private static boolean isJustPressed(KeyMapping mapping, boolean isAddChest) {
     boolean down = mapping.isDown();
     boolean prev = isAddChest ? wasAddChestDown : wasToggleDown;
     if (isAddChest) wasAddChestDown = down;
-[28.12.2026 01:17] Lanuir: else wasToggleDown = down;
+ else wasToggleDown = down;
     while (mapping.consumeClick()) { /* drain */ }
     return down && !prev;
 }
@@ -250,7 +250,7 @@ private static void loadConfig() {
             if (end > start) {
                 for (String token : raw.substring(start, end).split(",")) {
                     String clean = token.
-[28.12.2026 01:17] Lanuir: replaceAll("[^0-9- ]", " ").trim();
+ replaceAll("[^0-9- ]", " ").trim();
                     if (clean.isEmpty()) continue;
                     String[] xyz = clean.split("\\s+");
                     if (xyz.length == 3) {
