@@ -1,37 +1,39 @@
 name: Build Mod
 
 on:
-push:
-branches:
-- main
-- master
-workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
 
 jobs:
-build:
-runs-on: ubuntu-latest
-steps:
-- name: Checkout latest code
-uses: actions/checkout@v4
-with:
-clean: true
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout latest code
+        uses: actions/checkout@v4
+        with:
+          clean: true
 
-  - name: Setup Java
-    uses: actions/setup-java@v4
-    with:
-      java-version: "21"
-      distribution: "temurin"
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          java-version: "21"
+          distribution: "temurin"
 
-  - name: Make gradlew executable
-    run: chmod +x gradlew
+      - name: Make gradlew executable
+        run: chmod +x gradlew
 
-  - name: Clean build without cache
-    run: ./gradlew clean build --no-daemon --no-build-cache --no-configuration-cache
+      - name: Clean build without cache
+        run: ./gradlew clean build --no-daemon --no-build-cache --no-configuration-cache
 
-  - name: Upload JAR
-    uses: actions/upload-artifact@v4
-    with:
-      name: mod-build-${{ github.run_number }}
-      path: |
-        build/libs/*.jar
-        !build/libs/*-sources.jar
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: mod-build-${{ github.run_number }}
+          path: |
+            build/libs/*.jar
+            !build/libs/*-sources.jar
+            !build/libs/*-javadoc.jar
+            !build/libs/*-dev.jar
