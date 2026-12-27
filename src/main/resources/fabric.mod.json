@@ -7,7 +7,7 @@
   "environment": "client",
   "entrypoints": {
     "client": [
-      "com.example.wardenbot.WardenBotMod"
+      "com.example.ExampleMod"
     ]
   },
   "depends": {
