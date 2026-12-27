@@ -124,7 +124,7 @@ private static boolean isJustPressed(KeyMapping mapping, boolean isAddChest) {
     if (mapping == null) return false;
     boolean down = mapping.isDown();
     boolean prev = isAddChest ? wasAddChestDown : wasToggleDown;
-[28.12.2026 00:56] Lanuir: if (isAddChest) wasAddChestDown = down;
+    if (isAddChest) wasAddChestDown = down;
     else wasToggleDown = down;
     while (mapping.consumeClick()) { /* drain */ }
     return down && !prev;
